@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALIVIO: Calculator Vault – Hide Photos & Videos | GEMIX Labs</title>
+<meta name="description" content="GALIVIO is a calculator vault and gallery for Android. It hides photos and videos in an AES-256 encrypted vault behind a working calculator. Intruder selfie, decoy vault and encrypted backup. No account, no cloud.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#060A18">
+<link rel="canonical" href="https://gemixlabss.github.io/en/">
+<link rel="alternate" hreflang="tr" href="https://gemixlabss.github.io/">
+<link rel="alternate" hreflang="en" href="https://gemixlabss.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://gemixlabss.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gemixlabss.github.io/en/">
+<meta property="og:title" content="GALIVIO: Calculator Vault – Hide Photos & Videos | GEMIX Labs">
+<meta property="og:description" content="Looks like a calculator, hides a secret vault. Your photos and videos stay AES-256 encrypted on your phone.">
+<meta property="og:image" content="https://gemixlabss.github.io/img/galivio.png">
+<link rel="icon" href="../img/galivio.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GALIVIO", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "description": "GALIVIO is a calculator vault and gallery for Android. It hides photos and videos in an AES-256 encrypted vault behind a working calculator. Intruder selfie, decoy vault and encrypted backup. No account, no cloud.", "url": "https://gemixlabss.github.io/en/", "image": "https://gemixlabss.github.io/img/galivio.png", "downloadUrl": "https://play.google.com/store/apps/details?id=com.gemixlabs.galivio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "GEMIX Labs", "url": "https://gemixlabss.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a calculator vault app?", "acceptedAnswer": {"@type": "Answer", "text": "An app that looks like a calculator on your home screen but keeps your private photos and videos inside. In GALIVIO the calculator really works; only when you type your app-lock PIN and press = do the gallery and hidden vault open."}}, {"@type": "Question", "name": "How do I open the hidden vault?", "acceptedAnswer": {"@type": "Answer", "text": "Type your vault PIN into GALIVIO's search box. The vault has no visible button, so anyone who opens the app only sees an ordinary gallery."}}, {"@type": "Question", "name": "What if I forget my PIN?", "acceptedAnswer": {"@type": "Answer", "text": "If you forget the vault PIN, set a new one with the recovery key you were given when you created the vault; no file is deleted. If you forget the app-lock PIN, confirm with your phone's own screen lock and choose a new one."}}, {"@type": "Question", "name": "Are my photos uploaded to the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Vault files stay only on your phone, AES-256 encrypted. GALIVIO needs no account. If you want a backup, you save the vault yourself as one encrypted file to your own Google Drive."}}, {"@type": "Question", "name": "Do photos I move into the vault disappear from the gallery?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are removed from the phone's shared media library, so they no longer show in Google Photos' on-device view or other gallery apps. Copies already backed up to a cloud are not deleted automatically."}}, {"@type": "Question", "name": "What happens to the vault if I uninstall the app?", "acceptedAnswer": {"@type": "Answer", "text": "The vault lives only inside GALIVIO, so uninstalling the app or clearing its data deletes it permanently. Move files out of the vault or make an encrypted backup first."}}, {"@type": "Question", "name": "Is GALIVIO free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can use it for free. New users get every PRO feature for 7 days without entering a card; afterwards they keep the free version or choose a PRO plan."}}]}</script>
+<style>
+:root{
+  --bg:#060A18; --bg2:#0B1130; --card:#0E1534; --line:rgba(160,180,255,.14);
+  --ink:#F3F5FF; --muted:#A9B3D6; --soft:#7F8AB3;
+  --blue:#7FB0FF; --violet:#8B6CFF; --gold:#F5C451; --gold2:#E59E2D;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 48px);margin:0 auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.12}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.grad{background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{color:#0B1033;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 10px 30px rgba(229,158,45,.25)}
+.btn-gold:hover{box-shadow:0 14px 40px rgba(229,158,45,.38)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,10,24,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-weight:800;font-size:19px;letter-spacing:.14em}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 110px}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:900px;background:radial-gradient(45% 50% at 72% 40%,rgba(139,108,255,.28),transparent 70%),radial-gradient(40% 45% at 20% 10%,rgba(80,120,255,.18),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;margin:22px 0 22px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.phones{position:relative;height:600px}
+.phone{position:absolute;width:258px;border-radius:38px;padding:9px;background:linear-gradient(160deg,#2a3170,#0b0f26 60%);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(160,180,255,.18) inset}
+.phone img{border-radius:30px;width:100%}
+.phone.back{left:4%;top:56px;transform:rotate(-7deg);opacity:.92}
+.phone.front{right:6%;top:0;transform:rotate(4deg);z-index:2}
+.badge-float{position:absolute;z-index:3;left:0;bottom:46px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(14,21,52,.92);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.4);font-size:14px;font-weight:600}
+.badge-float svg{width:28px;height:28px;flex:none}
+.badge-float small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+
+/* trust strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 0}
+.strip div{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--muted)}
+.strip svg{width:22px;height:22px;flex:none;color:var(--blue)}
+
+section{padding:110px 0}
+.head{max-width:680px;margin-bottom:56px}
+.head.center{margin:0 auto 56px;text-align:center}
+.head h2{font-size:clamp(32px,3.6vw,46px);font-weight:800;margin:16px 0 14px}
+.head p{color:var(--muted);font-size:17px}
+
+/* app intro */
+.app-intro{display:flex;align-items:center;gap:22px;margin-bottom:40px}
+.app-intro img{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 36px rgba(110,100,255,.35)}
+.app-intro h3{font-size:32px;font-weight:800}
+.app-intro p{color:var(--muted)}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.f{padding:28px;border-radius:22px;background:linear-gradient(180deg,var(--card),rgba(14,21,52,.5));border:1px solid var(--line)}
+.f .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(127,176,255,.1);border:1px solid rgba(127,176,255,.22);margin-bottom:20px}
+.f .ic svg{width:24px;height:24px;color:var(--blue)}
+.f h4{font-size:18px;font-weight:700;margin-bottom:8px}
+.f p{font-size:14.5px;color:var(--muted)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:64px}
+.shot{text-align:center}
+.shot .phone{position:relative;width:100%;transform:none;border-radius:30px;padding:7px}
+.shot .phone img{border-radius:24px}
+.shot span{display:block;margin-top:16px;font-size:14px;font-weight:600;color:var(--muted)}
+
+/* how it works */
+.how{background:linear-gradient(180deg,transparent,var(--bg2) 30%,var(--bg2) 70%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:34px 30px;border-radius:22px;border:1px solid var(--line);background:rgba(6,10,24,.55)}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;font-size:44px;font-weight:800;line-height:1;margin-bottom:22px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{font-size:19px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+.note{margin-top:28px;text-align:center;color:var(--soft);font-size:14px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px;margin:0 auto}
+.plan{padding:36px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.plan.pro{position:relative;border-color:rgba(245,196,81,.45);background:radial-gradient(120% 90% at 100% 0%,rgba(245,196,81,.12),transparent 60%),linear-gradient(180deg,#141a44,var(--card))}
+.plan .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
+.plan.pro .tag{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#0B1033}
+.plan h3{font-size:26px;margin:18px 0 6px}
+.plan > p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.plan ul{list-style:none;display:grid;gap:12px}
+.plan li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.plan li svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
+.plan.pro li svg{color:var(--gold)}
+
+/* studio */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+/* contact */
+.contact{text-align:center;padding:64px 40px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(80% 120% at 50% 0%,rgba(139,108,255,.2),transparent 65%),var(--card)}
+.contact h2{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.contact p{color:var(--muted);margin-bottom:28px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer .fl{display:flex;gap:24px;align-items:center}
+footer a:hover{color:var(--ink)}
+.alt img{height:40px;width:auto;opacity:.85}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin:0 auto}
+  .cta{justify-content:center}
+  .phones{height:540px;max-width:480px;margin:0 auto;width:100%}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(8,200px);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+  .shot{scroll-snap-align:center}
+  .strip .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .links{display:none}
+  section{padding:80px 0}
+  .hero{padding:64px 0 80px}
+  .phones{height:470px}
+  .phone{width:210px}
+  .badge-float{left:50%;transform:translateX(-50%);bottom:0;white-space:nowrap}
+  .features,.steps,.plans,.values{grid-template-columns:1fr}
+  .app-intro{flex-direction:column;text-align:center}
+  .head{text-align:center;margin-left:auto;margin-right:auto}
+  .strip .wrap{grid-template-columns:1fr 1fr;gap:16px}
+  .strip div{font-size:14px}
+  footer .wrap{justify-content:center;text-align:center}
+}
+
+.shot .phone img{height:auto}
+.lang{font-size:13px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.lang:hover{color:var(--ink)}
+.trial{margin-top:18px;font-size:14px;color:var(--soft)}
+.trial b{color:var(--gold);font-weight:700}
+.f{position:relative}
+.f .pro{position:absolute;top:22px;right:22px;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#0B1033}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.way h3{font-size:22px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.way h3 svg{width:26px;height:26px;color:var(--gold)}
+.way .steps{grid-template-columns:1fr;gap:14px}
+.way .step{padding:22px 24px 22px 84px}
+.way .step:before{position:absolute;left:24px;top:22px;font-size:32px;margin:0}
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{color:var(--muted);padding:0 0 20px;font-size:15.5px}
+@media (max-width:1000px){.ways{grid-template-columns:1fr}}
+@media (max-width:700px){.links{display:flex;gap:14px}.links a:not(.lang){display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main menu">
+    <a href="../" class="logo">GEMIX<span>LABS</span></a>
+    <div class="links">
+      <a href="#galivio">Features</a><a href="#nasil">How it works</a><a href="#sss">FAQ</a><a href="#iletisim">Contact</a>
+      <a class="lang" href="../" hreflang="tr" title="Türkçe">TR</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>Android · Private photo &amp; video vault</span>
+      <h1>Looks like a calculator, hides a <span class="grad">secret vault</span>.</h1>
+      <p class="lead">GALIVIO hides your photos and videos and encrypts them with AES-256. Turn its icon into a calculator: type your PIN, press = and your gallery and vault open.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.gemixlabs.galivio&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Get it on Google Play</a>
+        <a class="btn btn-ghost" href="#nasil">How it works</a>
+      </div>
+      <p class="trial"><b>7 days of PRO free</b> · No card needed</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone back"><img src="../img/screens/hesap-makinesi.webp" alt=""></div>
+      <div class="phone front"><img src="../img/screens/kasa-en.webp" alt=""></div>
+      <div class="badge-float">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <div>AES-256 encrypted<small>Your vault stays on your phone</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>AES-256 encryption</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>No account</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z"/><path d="M3 3l18 18"/></svg>No cloud</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 3.5 6 3.5 9s-1 6-3.5 9c-2.5-3-3.5-6-3.5-9s1-6 3.5-9z"/></svg>15 languages</div>
+  </div>
+</div>
+
+<section id="galivio">
+  <div class="wrap">
+    <div class="app-intro">
+      <img src="../img/galivio.png" alt="GALIVIO icon">
+      <div>
+        <h3>GALIVIO</h3>
+        <p>Photo Vault &amp; Gallery · Android</p>
+      </div>
+    </div>
+    <div class="head">
+      <span class="eyebrow"><i></i>Features</span>
+      <h2>Looks like an ordinary gallery. <span class="grad">Your vault is inside.</span></h2>
+      <p>Everything you need for privacy, inside a fast and beautiful gallery.</p>
+    </div>
+    <div class="features">
+      <div class="f"><span class="pro">PRO</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></div>
+        <h4>Calculator disguise</h4>
+        <p>The icon and name become Calculator, Notes, Weather or Clock. The calculator really works; type your PIN and press = to open GALIVIO.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h4>Hidden vault</h4>
+        <p>There is no visible button. Type your PIN in the search box to open it; everything inside is AES-256 encrypted.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+        <h4>Intruder selfie</h4>
+        <p>On a wrong PIN, the front camera quietly takes a photo. Open your vault to see who tried.</p>
+      </div>
+      <div class="f"><span class="pro">PRO</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3 1.5 13 1.5 16 0 0 7-2.5 13-8 14C6.5 18 4 12 4 5z"/><path d="M8.5 10.5c.8-.6 1.7-.6 2.5 0M13 10.5c.8-.6 1.7-.6 2.5 0M9.5 14.5c1.5 1 3.5 1 5 0"/></svg></div>
+        <h4>Decoy vault</h4>
+        <p>Forced to open your vault? Enter the decoy PIN: a second vault with harmless items opens, the real one stays hidden.</p>
+      </div>
+      <div class="f"><span class="pro">PRO</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5"/></svg></div>
+        <h4>Encrypted backup</h4>
+        <p>Save the whole vault as one encrypted file to your own Google Drive and restore it on a new phone.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h4>Smart search</h4>
+        <p>Type "february 2024", ".jpg" or "&gt;10mb" and find what you need in seconds.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></div>
+        <h4>Editor &amp; resize</h4>
+        <p>Crop, add filters and text. Shrink a photo to 50 KB, 100 KB or 1 MB; trim videos.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></div>
+        <h4>Free up space</h4>
+        <p>Find similar and blurry photos, see large files and clean up in one tap.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="shot"><div class="phone"><img src="../img/screens/hesap-makinesi.webp" alt="GALIVIO lock screen disguised as a calculator" loading="lazy" width="540" height="1157"></div><span>Calculator</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/kasa-en.webp" alt="GALIVIO hidden vault" loading="lazy" width="540" height="1157"></div><span>Hidden vault</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/davetsiz-misafir-en.webp" alt="Photos of wrong PIN attempts" loading="lazy" width="540" height="1157"></div><span>Intruder selfie</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/sahte-kasa-en.webp" alt="Decoy vault settings" loading="lazy" width="540" height="1157"></div><span>Decoy vault</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/gizli-simge-en.webp" alt="Calculator, notes, weather and clock icons" loading="lazy" width="540" height="1157"></div><span>Disguise icon</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/galeri-en.webp" alt="Photos grouped by date" loading="lazy" width="540" height="1157"></div><span>Gallery</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/duzenleyici-en.webp" alt="GALIVIO photo editor" loading="lazy" width="540" height="1157"></div><span>Editor</span></div>
+      <div class="shot"><div class="phone"><img src="../img/screens/araclar-en.webp" alt="GALIVIO tools menu" loading="lazy" width="540" height="1157"></div><span>Tools</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="nasil" class="how">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow"><i></i>How the calculator vault works</span>
+      <h2>Two ways in, <span class="grad">nobody notices</span>.</h2>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>From the calculator</h3>
+        <div class="steps"><div class="step"><h4>Change the icon</h4><p>In Settings → Disguise icon, choose Calculator. Your home screen now shows a calculator instead of GALIVIO.</p></div><div class="step"><h4>Type your PIN, press =</h4><p>Type your app-lock PIN and press =. Anyone else just gets a normal calculator.</p></div><div class="step"><h4>GALIVIO opens</h4><p>You can also hold = to unlock with your fingerprint.</p></div></div>
+      </div>
+      <div class="way">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>From the search box</h3>
+        <div class="steps"><div class="step"><h4>Tap the search box</h4><p>Anyone who opens GALIVIO only sees an ordinary gallery.</p></div><div class="step"><h4>Type your vault PIN</h4><p>If the PIN is right, the app knows, and it never lands in search history.</p></div><div class="step"><h4>Your vault opens</h4><p>Your files stay AES-256 encrypted on your phone and are never uploaded.</p></div></div>
+      </div>
+    </div>
+    <p class="note">Forgot a PIN? Reset the vault PIN with the recovery key you got at setup, and the app-lock PIN with your phone's own screen lock. Your files are not deleted.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow"><i></i>Free and PRO</span>
+      <h2>Start free. <span class="grad">7 days of PRO on us.</span></h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">FREE</span>
+        <h3>GALIVIO</h3>
+        <p>The full gallery and the hidden vault.</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Gallery, search, editor and tools</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>30 photos and videos in the vault</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Intruder selfie</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Ad-supported</li></ul>
+      </div>
+      <div class="plan pro">
+        <span class="tag">PRO</span>
+        <h3>GALIVIO PRO</h3>
+        <p>First 7 days free, no card needed. Then monthly, yearly or lifetime if you like.</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Unlimited hidden vault</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Calculator &amp; disguise icon</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Decoy vault</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Encrypted backup to Google Drive</li></ul>
+      </div>
+    </div>
+    <div class="cta" style="justify-content:center">
+      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.gemixlabs.galivio&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dplans" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+
+<section id="sss" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow"><i></i>FAQ</span>
+      <h2>Common <span class="grad">questions</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>What is a calculator vault app?</summary><p>An app that looks like a calculator on your home screen but keeps your private photos and videos inside. In GALIVIO the calculator really works; only when you type your app-lock PIN and press = do the gallery and hidden vault open.</p></details>
+      <details><summary>How do I open the hidden vault?</summary><p>Type your vault PIN into GALIVIO's search box. The vault has no visible button, so anyone who opens the app only sees an ordinary gallery.</p></details>
+      <details><summary>What if I forget my PIN?</summary><p>If you forget the vault PIN, set a new one with the recovery key you were given when you created the vault; no file is deleted. If you forget the app-lock PIN, confirm with your phone's own screen lock and choose a new one.</p></details>
+      <details><summary>Are my photos uploaded to the cloud?</summary><p>No. Vault files stay only on your phone, AES-256 encrypted. GALIVIO needs no account. If you want a backup, you save the vault yourself as one encrypted file to your own Google Drive.</p></details>
+      <details><summary>Do photos I move into the vault disappear from the gallery?</summary><p>Yes. They are removed from the phone's shared media library, so they no longer show in Google Photos' on-device view or other gallery apps. Copies already backed up to a cloud are not deleted automatically.</p></details>
+      <details><summary>What happens to the vault if I uninstall the app?</summary><p>The vault lives only inside GALIVIO, so uninstalling the app or clearing its data deletes it permanently. Move files out of the vault or make an encrypted backup first.</p></details>
+      <details><summary>Is GALIVIO free?</summary><p>Yes, you can use it for free. New users get every PRO feature for 7 days without entering a card; afterwards they keep the free version or choose a PRO plan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="hakkimizda">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow"><i></i>GEMIX Labs</span>
+      <h2>Few apps, <span class="grad">made with care</span>.</h2>
+      <p>GEMIX Labs is an independent mobile app studio from Türkiye. Instead of many apps, we build a few good ones you can trust every day.</p>
+    </div>
+    <div class="values">
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+        <h4>Privacy first</h4>
+        <p>Your photos are yours. We ask for no account and never move your files to servers.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h4>Premium design</h4>
+        <p>Every screen is designed to be simple, smooth and pleasant, down to the details.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>We listen</h4>
+        <p>We read every review and improve our apps with your feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <p>Questions, ideas or support requests: send us an email and we'll get back to you soon.</p>
+      <a class="btn btn-gold" href="mailto:gemixlabss@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>gemixlabss@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 GEMIX Labs. All rights reserved.</div>
+    <div class="fl">
+      <a href="../galivio-privacy/">GALIVIO Privacy</a>
+      <a href="mailto:gemixlabss@gmail.com">Support</a>
+      <a href="../" hreflang="tr">Türkçe</a>
+      <a class="alt" href="https://alternativeto.net/software/galivio/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="https://alternativeto.net/static/badges/badge-compact-color.svg" alt="GALIVIO | AlternativeTo" width="244" height="79"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
